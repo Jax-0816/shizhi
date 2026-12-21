@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾知 · 每日选题</title>
+<style>{{style.css}}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 36 36">
+      <path d="M18 0v36M0 18h36M5.3 5.3l25.4 25.4M5.3 30.7 30.7 5.3" stroke="currentColor" stroke-width="6"/>
+    </symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17L6 21Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#171d32"/></pattern>
+    <path id="spark" d="M0-20Q2-2 18 0Q2 2 0 20Q-2 2-18 0Q-2-2 0-20"/>
+    <symbol id="ai" viewBox="0 0 400 174">
+      <rect width="400" height="174" fill="#5661ed"/>
+      <g transform="translate(206 92) rotate(-25)" stroke="#172057" stroke-width="1.9">
+        <circle r="68" fill="#dedfff"/>
+        <ellipse rx="42" ry="68" fill="none"/><ellipse rx="15" ry="68" fill="none"/>
+        <path fill="none" d="M-68 0H68 M-61-30Q0-18 61-30M-61 30Q0 18 61 30M-43-53Q0-42 43-53M-43 53Q0 42 43 53"/>
+        <path d="M-62-26A68 68 0 1 0 51-45Q51 9 5 22T-62-26" fill="url(#dot)" stroke="none"/>
+      </g>
+      <g transform="translate(205 91) rotate(-15)" fill="none" stroke="#fff7da" stroke-width="2.3">
+        <path d="M-62-21C-207-22-108 44 58 17S120-23 63-22"/>
+        <circle cx="106" cy="5" r="5" fill="#fff7da"/>
+      </g>
+      <g fill="#f7f7ff"><use href="#spark" transform="translate(100 69) scale(.72)"/><use href="#spark" transform="translate(310 124) scale(.65)"/><circle cx="68" cy="117" r="2"/><circle cx="260" cy="20" r="2.5"/></g>
+      <use href="#spark" transform="translate(286 44) scale(1.35)" fill="#ffed75"/>
+      <path d="m236 97 48 24-19 6 11 24-13 6-11-24-15 13Z" stroke="#171d32" stroke-width="3" fill="#fffefa" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="science" viewBox="0 0 400 174">
+      <rect width="400" height="174" fill="#a6e0cd"/>
+      <circle cx="224" cy="80" r="59" fill="#fffbde"/>
+      <g stroke="#143433" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <path d="M76 63q9 0 15 6 0-8 12-14m-1-17q9 0 13 5 3-8 11-10m151 28q8-1 11 4 5-8 13-9"/>
+        <path d="M-4 103Q45 70 111 121T270 105Q355 58 409 110V184H-4Z" fill="#68b6af"/>
+        <path d="M-4 155C83 158 97 75 160 74Q204 72 208 108C179 86 161 119 204 134S313 108 409 128V189H-4Z" fill="#195e63"/>
+        <path d="M-4 144C67 151 88 61 160 63Q215 62 220 105Q213 100 209 114Q201 99 189 107Q174 93 153 112Q160 91 127 108Q129 97 108 115Q110 104 75 135T-4 161Z" fill="#f8f8dc"/>
+        <path d="M9 176Q66 165 112 128M77 173Q100 161 132 128M140 119Q123 157 232 166M170 122Q199 163 314 140M279 152Q322 133 382 143" stroke="#a6e0cd" stroke-width="2"/>
+      </g>
+      <path d="M245 174Q362 105 400 142V174Z" fill="url(#dot)"/>
+      <g fill="#ffffee"><circle cx="148" cy="50" r="4"/><circle cx="165" cy="36" r="2.5"/><use href="#spark" transform="translate(313 87) scale(.75)"/></g>
+    </symbol>
+    <symbol id="life" viewBox="0 0 400 174">
+      <rect width="400" height="174" fill="#ffcd7b"/>
+      <g transform="translate(202 82) rotate(18)" stroke="#322126" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#fff5d4" d="M-19 40C-19 21-46 15-46-16a46 46 0 1 1 92 0C46 15 19 21 19 40Z"/>
+        <path fill="url(#dot)" stroke="none" d="M19 40C19 21 46 15 46-16Q45-45 22-54Q52 0 3 40Z"/>
+        <path fill="none" d="M-7 41-17-9Q-17-19-9-12L0-3 10-14Q19-19 17-9L7 41"/>
+        <rect x="-19" y="40" width="38" height="25" rx="6" fill="#47334b"/><path d="M-10 65Q0 79 10 65Z" fill="#272334"/>
+        <path d="M-18 51 18 44M-18 61 18 54" stroke="#f9e5cd" stroke-width="3"/>
+        <path d="M-64-14H-86M-57-42-73-52M-53 15-71 25M60 9 78 18M65-19 88-22M54-45 69-56"/>
+      </g>
+      <use href="#spark" transform="translate(101 47)" fill="#fcf7df"/><use href="#spark" transform="translate(274 131) scale(.85)" fill="#fff"/>
+      <use href="#spark" transform="translate(303 108) scale(.4)" fill="#322126"/>
+    </symbol>
+  </defs>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg><use href="#mark"/></svg>拾知<span>每日选题</span></div>
+  <button id="saved" aria-pressed="false"><svg><use href="#bookmark"/></svg>我的收藏 <b>0</b></button>
+</div></header>
+<main class="wrap">
+  <section id="featured">
+    <div class="heading"><h1>今天拍什么<span>？</span></h1><span id="today"></span></div>
+    <div id="picks"></div>
+  </section>
+  <section>
+    <div class="heading"><h2 id="list-title">全部选题</h2>
+      <label><svg><use href="#search"/></svg><input type="search" placeholder="搜索选题或来源" aria-label="搜索选题或来源"></label>
+    </div>
+    <nav aria-label="筛选类别"></nav>
+    <div id="rows"></div>
+  </section>
+  <footer></footer>
+</main>
+<dialog aria-labelledby="detail-title">
+  <div class="bar"><span id="tag"></span><button id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <h2 id="detail-title"></h2>
+  <a target="_blank" rel="noopener noreferrer" id="source"></a>
+  <p id="fact"></p>
+  <h3>为什么值得拍</h3><p id="why"></p>
+  <h3>可以这样拍</h3><p id="angle"></p>
+  <div class="actions"><button class="primary" id="write">生成口播草稿</button><button id="star"></button></div>
+  <section id="draft" hidden><textarea rows="6" aria-label="可编辑口播草稿"></textarea>
+    <div class="bar"><small>本地草稿，发布前请对照原文核实。</small><button id="copy">复制文案</button></div>
+  </section>
+</dialog>
+<script type="application/json" id="issue">{{issue}}</script>
+<script>{{app.js}}</script>
+</body>
+</html>
