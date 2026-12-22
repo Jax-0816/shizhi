@@ -41,3 +41,15 @@ open dist/index.html
 - 以后可以在同一仓库迭代。要改成仅本人访问，先把私有数据移到受保护的后端，验证登录和权限，再停用公开入口。前端隐藏按钮不能保护已公开的信息。
 
 [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [定时任务限制](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) · [飞书群机器人](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN)
+
+## MediFlow 数据接口
+
+构建同时发布 `dist/issue.json`，与网页内嵌数据同一期。MediFlow 从 `https://jax-0816.github.io/shizhi/issue.json` 读取，原网站继续独立运行。
+
+- `schemaVersion: 1`、`issueId`、`updatedAt`（含时区）、`missing` 和 `items` 为数据契约。
+- 每条选题含稳定 `id`，以及 `title/category/source/url/date/kind/fact/why/angle/script`。
+- 常青选题在 `topics.json` 中显式维护 ID；编辑标题或调整顺序时保持 ID 不变，新主题分配新的唯一 ID。
+- 动态选题 ID 来自原文 URL 身份，保留文章查询参数，只清理已知追踪参数。排名与发布日期不参与 ID。
+- 收藏和用户稿件由 MediFlow 私有工作台保存，不写入本公开站。
+
+运行 `python3 -m unittest` 验证导出与原功能。合并后沿用现有 GitHub Actions 发布整个 `dist`，无需增加采集服务。

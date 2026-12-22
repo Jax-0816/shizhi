@@ -1,5 +1,6 @@
 """Build one portable HTML issue. No API keys or third-party packages required."""
 import html
+import hashlib
 import json
 import re
 import sys
@@ -10,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 ROOT = Path(__file__).resolve().parent
 TOPICS = json.loads((ROOT / 'topics.json').read_text())
@@ -150,7 +151,26 @@ def build():
     render(issue)
 
 
+def item_id(item):
+    """Stable source identity; query parameters may identify different articles."""
+    if item.get('id'):
+        return item['id']
+    parts = urlsplit(item['url'])
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+             if not k.lower().startswith('utm_') and k.lower() not in {'fbclid', 'gclid'}]
+    canonical = urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path,
+                           urlencode(sorted(query)), ''))
+    return 'news-' + hashlib.sha256(canonical.encode()).hexdigest()[:32]
+
+
 def render(issue):
+    updated = datetime.strptime(issue['updated'], '%Y-%m-%d %H:%M').replace(tzinfo=CST)
+    issue = dict(issue, schemaVersion=1, issueId=updated.strftime('%Y%m%d-%H%M'),
+                 updatedAt=updated.isoformat(),
+                 items=[dict(item, id=item_id(item), script=item.get('script', ''))
+                        for item in issue['items']])
+    if len({item['id'] for item in issue['items']}) != len(issue['items']):
+        raise ValueError('选题 ID 重复，停止发布')
     data = json.dumps(issue, ensure_ascii=False).replace('<', r'\u003c')
     page = (ROOT/'site/index.html').read_text()
     for filename in ('style.css', 'app.js'):
@@ -158,6 +178,7 @@ def render(issue):
     out = ROOT / 'dist'
     out.mkdir(exist_ok=True)
     (out/'index.html').write_text(page.replace('{{issue}}', data))
+    (out/'issue.json').write_text(data, encoding='utf-8')
     (ROOT/'issue.json').write_text(data)
 
 
