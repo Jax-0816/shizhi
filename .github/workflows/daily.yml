@@ -1,7 +1,10 @@
 name: 每日选题
 on:
   schedule:
-    - cron: '17 0 * * *' # UTC, 北京时间 08:17
+    # UTC. 北京时间 08:17 首次尝试，之后仅补发当天尚未送达的早报。
+    - cron: '17 0 * * *'
+    - cron: '47 0 * * *'
+    - cron: '37 1,3,7,11 * * *'
   workflow_dispatch:
     inputs:
       notify:
@@ -18,8 +21,29 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  publish:
+  check:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      due: ${{ steps.guard.outputs.due }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -q
+      - id: guard
+        name: 检查今天是否已推送
+        if: github.event_name == 'schedule' || inputs.notify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 delivery.py
+  publish:
+    needs: check
+    if: github.event_name != 'schedule' || needs.check.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     environment:
@@ -29,7 +53,6 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: python3 -m unittest -q
       - run: python3 daily.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
@@ -37,8 +60,19 @@ jobs:
           path: dist
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: 检查飞书配置
+        id: feishu
+        if: needs.check.outputs.due == 'true'
+        env:
+          WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: |
+          if [[ -n "$WEBHOOK" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::未配置飞书，跳过推送。"
+          fi
       - name: 推送飞书早报
-        if: github.event_name == 'schedule' || inputs.notify
+        if: steps.feishu.outputs.ready == 'true'
         env:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
